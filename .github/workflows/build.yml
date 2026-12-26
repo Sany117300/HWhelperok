@@ -18,7 +18,7 @@ jobs:
           gradle-version: 9.2.1
       - run: gradle build --no-daemon || (sleep 60 && gradle build --no-daemon) || (sleep 180 && gradle build --no-daemon)
         working-directory: work
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
-          name: HWhelperok
-          path: work/build/libs/*.jar
+          path: work/build/libs/HWhelperok-*.jar
+          archive: false
