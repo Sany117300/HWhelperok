@@ -1,24 +1,33 @@
+```yaml
 name: build
 on: [push, workflow_dispatch]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: unzip
         run: |
           name=$(ls HWhelperok-*.zip | sed 's/\.zip$//' | sort -V | tail -n1)
           mkdir work && unzip -q "$name.zip" -d work
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
-      - run: gradle build --no-daemon || (sleep 60 && gradle build --no-daemon) || (sleep 180 && gradle build --no-daemon)
-        working-directory: work
+
+      - name: Build
+        working-directory: work/hwmod
+        run: gradle build --no-daemon || (sleep 60 && gradle build --no-daemon) || (sleep 180 && gradle build --no-daemon)
+
       - uses: actions/upload-artifact@v7
         with:
-          path: work/build/libs/HWhelperok-*.jar
+          path: work/hwmod/build/libs/HWhelperok-*.jar
           archive: false
+```
